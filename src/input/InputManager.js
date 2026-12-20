@@ -150,6 +150,7 @@ export class InputManager {
     if (code === 'Escape' || code === 'Backspace') this.justPressedActions.add('back');
     if (code === 'KeyF') this.justPressedActions.add('lantern');
     if (code === 'KeyB' || code === 'KeyI') this.justPressedActions.add('backpack');
+    if (code === 'KeyM') this.justPressedActions.add('map');
     if (code === 'KeyH' || code === 'Tab') this.justPressedActions.add('journal');
     if (code === 'KeyP' || code === 'Escape') this.justPressedActions.add('pause');
     if (code === 'ArrowUp') this.justPressedActions.add('navUp');
@@ -309,6 +310,7 @@ export class InputManager {
           if (i === 3) this.justPressedActions.add('journal'); // Triangle △
           if (i === 4 || i === 17) this.justPressedActions.add('backpack'); // L1 / Touchpad = Backpack
           if (i === 5) camYaw -= 0.78; // R1 quick turn camera
+          if (i === 8) this.justPressedActions.add('map'); // Share / Create = Estate Map
           if (i === 9) this.justPressedActions.add('pause'); // Options
           if (i === 12) this.justPressedActions.add('navUp');
           if (i === 13) this.justPressedActions.add('navDown');

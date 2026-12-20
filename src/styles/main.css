@@ -774,11 +774,11 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
   border-color: #5bc298;
 }
 
-/* Bookshelf */
+/* Bookshelf (5 volumes including Obsidian decoy) */
 .book-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 .book-btn {
@@ -786,13 +786,13 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  min-height: 148px;
-  padding: 14px 8px;
+  min-height: 146px;
+  padding: 14px 6px;
   border-radius: var(--radius-sm);
   border: 2px solid rgba(255, 255, 255, 0.16);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -802,10 +802,11 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
 .book-btn.emerald { background: linear-gradient(180deg, #246648 0%, #153e2b 100%); }
 .book-btn.cobalt { background: linear-gradient(180deg, #2a4f7b 0%, #19314d 100%); }
 .book-btn.gold { background: linear-gradient(180deg, #a77e2c 0%, #6d4f16 100%); }
+.book-btn.obsidian { background: linear-gradient(180deg, #323238 0%, #17171a 100%); }
 
 .book-btn.pulled {
   transform: translateY(10px);
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .book-btn.focus-ring {
@@ -821,24 +822,54 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
   color: var(--ink-muted);
 }
 
-/* Breaker Levers */
+/* 5-Switch 10V Circuit Breaker */
+.voltage-gauge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0d0c0a;
+  border: 1px solid var(--brass);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+}
+
+.voltage-readout {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brass-bright);
+}
+
+.voltage-readout.overload { color: #e06c65; }
+.voltage-readout.ready { color: #5bc298; }
+
 .lever-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 .lever-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 16px 10px;
+  gap: 8px;
+  padding: 12px 6px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 163, 88, 0.25);
   cursor: pointer;
   color: var(--ink-light);
+  font-size: 0.78rem;
+}
+
+.lever-card.active {
+  background: rgba(201, 163, 88, 0.18);
+  border-color: var(--brass-bright);
+}
+
+.lever-card.cracked {
+  border-color: rgba(224, 108, 101, 0.55);
 }
 
 .lever-card.focus-ring {
@@ -847,29 +878,65 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
 
 .lever-state {
   font-family: var(--font-mono);
-  font-size: 1.4rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--brass-bright);
 }
 
-/* Moon Dial */
+/* Interactive Grand Piano */
+.piano-keys {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.piano-key {
+  min-height: 118px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  border: 1px solid rgba(201, 163, 88, 0.45);
+  background: linear-gradient(180deg, #f4eedf 0%, #ded3ba 100%);
+  color: #201a12;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.piano-key.sharp {
+  background: linear-gradient(180deg, #2b2928 0%, #141312 100%);
+  color: var(--brass-bright);
+}
+
+.piano-key:active,
+.piano-key.focus-ring {
+  transform: translateY(3px);
+  outline: 2px solid var(--brass-bright);
+}
+
+/* 3-Ring Celestial Moon-Dial */
 .dial-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .dial-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 163, 88, 0.3);
   border-radius: var(--radius-sm);
-  padding: 16px;
+  padding: 14px 10px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   color: var(--ink-light);
+  font-size: 0.82rem;
 }
 
 .dial-card.focus-ring {
@@ -878,8 +945,86 @@ kbd.ps-triangle { color: var(--ps-triangle); border-color: rgba(91, 194, 152, 0.
 
 .dial-reading {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   color: var(--brass-bright);
+}
+
+/* Interactive Estate Blueprint Map */
+.estate-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.map-room {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(201, 163, 88, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-room.current {
+  border-color: var(--brass-bright);
+  background: rgba(201, 163, 88, 0.16);
+}
+
+.map-room-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  color: var(--brass-bright);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-room-note {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.map-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5bc298;
+  flex-shrink: 0;
+}
+
+.map-dot.pending {
+  background: var(--brass-bright);
+}
+
+/* Engine Telemetry Bar */
+.engine-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.engine-stat {
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(201, 163, 88, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: center;
+}
+
+.engine-stat-val {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #66d9a8;
+}
+
+.engine-stat-lbl {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
 }
 
 /* Journal & Hints */

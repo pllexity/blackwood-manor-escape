@@ -19,13 +19,17 @@
       <div class="hud-cluster hud-location">
         <span id="zone-icon" class="zone-dot" aria-hidden="true"></span>
         <div>
-          <div id="zone-name" class="zone-title">Manor Study</div>
-          <div id="objective-text" class="objective-sub">Inspect the desk to find your lantern and notes.</div>
+          <div id="zone-name" class="zone-title">Grand Foyer &amp; Study</div>
+          <div id="objective-text" class="objective-sub">Estate Crests: 0 / 3 · Mysteries Solved: 0 / 5</div>
         </div>
       </div>
 
       <div class="hud-cluster hud-status">
         <div id="timer-display" class="mono-pill" aria-label="Elapsed time">00:00</div>
+        <button id="btn-map" class="hud-btn" type="button" title="Estate Map">
+          <span class="prompt-badge" data-action="map">M</span>
+          <span>Map</span>
+        </button>
         <button id="btn-backpack" class="hud-btn" type="button" title="Open Explorer's Backpack">
           <span class="prompt-badge" data-action="backpack">B</span>
           <span>Backpack</span>
@@ -41,7 +45,7 @@
         <button id="btn-audio" class="hud-btn icon-only" type="button" title="Toggle Sound" aria-label="Toggle Sound">
           <span id="audio-icon">🔊</span>
         </button>
-        <button id="btn-pause" class="hud-btn" type="button" title="Controls & Settings">
+        <button id="btn-pause" class="hud-btn" type="button" title="Controls & Engine Stats">
           <span class="prompt-badge" data-action="pause">Esc</span>
           <span>Menu</span>
         </button>
@@ -55,7 +59,7 @@
     <!-- Bottom Explorer's Backpack Strip -->
     <aside id="hud-inventory" class="hud-hidden" aria-label="Explorer's Backpack">
       <div class="inv-header-row">
-        <div id="backpack-count-label" class="inv-label">🎒 Explorer’s Backpack (0/4)</div>
+        <div id="backpack-count-label" class="inv-label">🎒 Explorer’s Backpack (0/6)</div>
         <button id="btn-open-backpack-strip" class="mini-link-btn" type="button">Inspect</button>
       </div>
       <div id="inventory-slots" class="inv-slots"></div>
@@ -69,7 +73,7 @@
 
     <!-- Bottom-Right Quick Controls Bar -->
     <footer id="hud-controls-hint" class="hud-hidden">
-      <span id="controls-bar-text">WASD Move · Drag / Q-R Orbit Camera · Shift Sprint · E Interact · B Backpack · F Lantern · H Journal</span>
+      <span id="controls-bar-text">WASD Move · Drag / Q-R Orbit · Shift Sprint · E Interact · M Map · B Backpack · F Lantern · H Journal</span>
     </footer>
 
     <!-- Toast Notifications -->
@@ -78,12 +82,12 @@
     <!-- Start / Title Screen -->
     <section id="title-overlay" class="overlay-backdrop" aria-labelledby="game-title">
       <div class="manor-card title-card">
-        <p class="eyebrow">A Third-Person Mystery Escape</p>
+        <p class="eyebrow">A Non-Linear Third-Person Mystery Estate</p>
         <h1 id="game-title">Blackwood Manor</h1>
         <p class="lead">
-          Trapped behind the sealed iron gates of the Blackwood estate. Explore the candlelit manor interior
-          and step outside into the moonlit courtyard—pack key objects into your Explorer’s Backpack,
-          solve clever puzzles across both realms, and unlock the gate to escape.
+          Explore a 5-wing haunted manor and moonlit estate at your own pace—uncover hidden clues across
+          the Grand Foyer, West Music Room, East Dining Hall, Gazebo, and Moon-Dial Sanctuary. Follow multiple
+          leads simultaneously, deduce environmental ciphers, and claim all three Estate Crests to unseal the gate.
         </p>
 
         <div class="controls-preview-grid">
@@ -93,7 +97,7 @@
               <li><kbd class="ps-key">L3</kbd> Move &nbsp;·&nbsp; <kbd class="ps-key">R3</kbd> Orbit Camera</li>
               <li><kbd class="ps-key ps-cross">✕</kbd> Interact &nbsp;·&nbsp; <kbd class="ps-key ps-circle">○</kbd> Back</li>
               <li><kbd class="ps-key">L1</kbd> Backpack &nbsp;·&nbsp; <kbd class="ps-key ps-square">□</kbd> Lantern</li>
-              <li><kbd class="ps-key ps-triangle">△</kbd> Journal &amp; Hint &nbsp;·&nbsp; <kbd class="ps-key">L2</kbd> Sprint</li>
+              <li><kbd class="ps-key ps-triangle">△</kbd> Journal &nbsp;·&nbsp; <kbd class="ps-key">Share</kbd> Estate Map</li>
             </ul>
           </div>
           <div class="control-col">
@@ -101,8 +105,8 @@
             <ul>
               <li><kbd>W A S D</kbd> Move &nbsp;·&nbsp; <kbd>Shift</kbd> Sprint</li>
               <li><kbd>Mouse Drag</kbd> or <kbd>Q / R</kbd> Orbit Camera</li>
-              <li><kbd>E</kbd> Interact &nbsp;·&nbsp; <kbd>B</kbd> Backpack &nbsp;·&nbsp; <kbd>F</kbd> Lantern</li>
-              <li><kbd>H</kbd> Journal &nbsp;·&nbsp; <kbd>Esc</kbd> Menu &amp; Gamepad Test</li>
+              <li><kbd>E</kbd> Interact &nbsp;·&nbsp; <kbd>M</kbd> Map &nbsp;·&nbsp; <kbd>B</kbd> Backpack</li>
+              <li><kbd>F</kbd> Lantern &nbsp;·&nbsp; <kbd>H</kbd> Journal &nbsp;·&nbsp; <kbd>Esc</kbd> Menu</li>
             </ul>
           </div>
         </div>

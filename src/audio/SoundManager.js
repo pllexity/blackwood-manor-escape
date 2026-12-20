@@ -552,6 +552,31 @@ export class SoundManager {
     setTimeout(() => this._tone(150, 0.22, 'sawtooth', 0.15, 110), 110);
   }
 
+  playPianoNote(noteName) {
+    if (!this.ctx || this.muted) return;
+    const f = freq(noteName);
+    if (!f) return;
+    const now = this.ctx.currentTime;
+    // Layered fundamental + warm 2nd harmonic + gentle hammer transient
+    [
+      { mult: 1, gain: 0.22, type: 'triangle', dur: 0.95 },
+      { mult: 2, gain: 0.08, type: 'sine', dur: 0.5 },
+      { mult: 3, gain: 0.03, type: 'sine', dur: 0.25 },
+    ].forEach((layer) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = layer.type;
+      osc.frequency.setValueAtTime(f * layer.mult, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(layer.gain, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + layer.dur);
+      osc.connect(g);
+      g.connect(this.sfxBus || this.masterGain);
+      osc.start(now);
+      osc.stop(now + layer.dur + 0.03);
+    });
+  }
+
   playVictory() {
     const chord = [392.0, 493.88, 587.33, 783.99, 987.77];
     chord.forEach((n, idx) => {
